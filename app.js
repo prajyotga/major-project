@@ -33,9 +33,10 @@ async function main() {
   await mongoose.connect(dbUrl);
   console.log("Database connected");
 
-  app.listen(8080, () => {
-    console.log("Server running on port 8080");
-  });
+  const port = process.env.PORT || 8080;
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
 }
 
 main().catch(err => {
@@ -61,7 +62,7 @@ const store=new  MongoStore({
   touchAfter:24*3600,
 })
 
-store.on("error",()=>{
+store.on("error",(err)=>{
   console.log("error in mongo session store",err);
 })
 
@@ -119,9 +120,9 @@ app.use((req,res,next)=>{
 // ---------------- ROUTES ----------------
 
 // Home Route (ALWAYS ABOVE wildcard)
-// app.get("/", (req, res) => {
-//   res.send("hi i am working");
-// });
+app.get("/", (req, res) => {
+  res.send("hi i am working");
+});
 
 app.use("/listings",listingsRouter);
 app.use("/listings/:id/reviews",reviewsRouter);
